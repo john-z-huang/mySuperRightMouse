@@ -57,8 +57,7 @@
 		D2000000000000000000000E /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		D2000000000000000000000F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		D20000000000000000000010 /* install-app.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "install-app.sh"; sourceTree = "<group>"; };
-		D20000000000000000000011 /* build-quick-actions.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "build-quick-actions.py"; sourceTree = "<group>"; };
-		D20000000000000000000012 /* install-quick-actions.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "install-quick-actions.sh"; sourceTree = "<group>"; };
+		D20000000000000000000011 /* 使用说明.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = "使用说明.md"; path = "Documentation/使用说明.md"; sourceTree = "<group>"; };
 		D20000000000000000000013 /* macOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = macOS.xcconfig; sourceTree = "<group>"; };
 		D20000000000000000000014 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		D20000000000000000000015 /* FinderExtension.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = FinderExtension.xcconfig; sourceTree = "<group>"; };
@@ -84,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				D2000000000000000000000F /* README.md */,
+				D20000000000000000000011 /* 使用说明.md */,
 				D30000000000000000000005 /* Sources */,
 				D30000000000000000000009 /* BuildSettings */,
 				D30000000000000000000008 /* Scripts */,
@@ -130,7 +130,7 @@
 		};
 		D30000000000000000000008 /* Scripts */ = {
 			isa = PBXGroup;
-			children = (D20000000000000000000010 /* install-app.sh */, D20000000000000000000011 /* build-quick-actions.py */, D20000000000000000000012 /* install-quick-actions.sh */, );
+			children = (D20000000000000000000010 /* install-app.sh */, );
 			path = Scripts;
 			sourceTree = "<group>";
 		};

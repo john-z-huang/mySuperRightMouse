@@ -1,43 +1,14 @@
 use strict;
 use warnings;
 use utf8;
-use Encode qw(decode encode FB_CROAK);
+use Encode qw(encode);
 use Errno qw(EEXIST ENAMETOOLONG);
 use Fcntl qw(O_CREAT O_EXCL O_WRONLY);
 use Unicode::Normalize qw(NFC);
 
 my $default_name = '未命名';
-my $default_extension = 'txt';
 my $max_name_bytes = 240;
 my $max_duplicate_number = 9999;
-
-my $dialog_script = <<'APPLESCRIPT';
-on run argv
-    set dialogMessage to item 1 of argv
-    activate
-    if (count of argv) is 1 then
-        display alert "新建空白文件" message dialogMessage as warning buttons {"好"} default button "好"
-        return ""
-    end if
-    try
-        set answer to text returned of (display dialog dialogMessage with title "新建空白文件" default answer (item 2 of argv) buttons {"取消", "创建"} default button "创建" cancel button "取消")
-        return "create:" & answer
-    on error number -128
-        return "cancel"
-    end try
-end run
-APPLESCRIPT
-
-sub dialog {
-    my @arguments = map { encode('UTF-8', $_) } @_;
-    open(my $output, '-|', '/usr/bin/osascript', '-e', $dialog_script, '--', @arguments)
-        or return;
-    local $/;
-    my $response = <$output>;
-    return unless close($output) && defined $response;
-    $response =~ s/\n\z//;
-    return decode('UTF-8', $response, FB_CROAK);
-}
 
 sub custom_name {
     my ($suggestion) = @_;
@@ -73,49 +44,9 @@ sub create_empty_file {
     return '同名文件过多。请使用自定义入口换一个文件名。';
 }
 
-sub report_error {
-    my ($message) = @_;
-    return 0 if defined dialog($message);
-    print STDERR encode('UTF-8', "$message\n");
-    return 1;
-}
-
 sub create_default_file {
     my ($folder, $extension) = @_;
     return create_empty_file($folder, $default_name, $extension);
 }
 
-sub run {
-    my ($mode, @selected) = @_;
-    return report_error('请在 Finder 中选择一个文件夹，再使用这项快速操作。')
-        unless @selected == 1 && $selected[0] =~ m{\A/} && -d $selected[0];
-
-    my ($stem, $extension);
-    if ($mode eq 'custom') {
-        my $suggestion = "$default_name.$default_extension";
-        my $message = '输入文件名和扩展名，例如「读书笔记.md」。';
-        while (1) {
-            my $response = dialog($message, $suggestion);
-            unless (defined $response) {
-                print STDERR encode('UTF-8', "无法打开新建文件对话框。\n");
-                return 1;
-            }
-            return 0 if $response eq 'cancel';
-            $response =~ s/\Acreate://;
-            $suggestion = $response;
-
-            my $error;
-            ($stem, $extension, $error) = custom_name($suggestion);
-            last unless defined $error;
-            $message = $error;
-        }
-    }
-
-    my $error = $mode eq 'custom'
-        ? create_empty_file($selected[0], $stem, $extension)
-        : create_default_file($selected[0], $mode);
-    return defined $error ? report_error($error) : 0;
-}
-
-exit run(@ARGV) unless caller;
 1;

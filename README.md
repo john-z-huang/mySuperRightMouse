@@ -18,7 +18,9 @@
 
 ## 安装构建产物
 
-构建完成后，可将 `.app` 放入「应用程序」，再在系统设置中的 Finder 扩展列表启用「我的超级右键」。已有同一应用的旧版时，可从仓库根目录运行安装脚本，以替换旧版、备份旧应用并刷新 Finder 扩展注册。
+手动安装时，将构建好的 `mySuperRightMouse.app` 放入「应用程序」后，**双击启动一次**，Finder 右键扩展才会加载。首次启动时，若系统要求启用访达扩展，请在「系统设置 → 通用 → 登录项与扩展」中启用「我的超级右键」。[使用说明](Documentation/使用说明.md)
+
+已有同一应用的旧版时，也可以从仓库根目录运行安装脚本，以替换旧版、备份旧应用并刷新 Finder 扩展注册。
 
 ```bash
 /bin/bash Scripts/install-app.sh "$PWD/DerivedData/Build/Products/Release/mySuperRightMouse.app"
@@ -35,21 +37,10 @@
 | `Sources/Shared/Request.swift` | 扩展和宿主应用共用的请求格式 |
 | `Sources/Shared/create-empty-file.pl` | 文件名校验、0 字节创建以及原子防覆盖 |
 | `Sources/Shared/Resources/` | 中英文应用名 |
-| `Scripts/` | Finder 扩展安装和 Automator 快速操作生成、安装脚本 |
+| `Scripts/install-app.sh` | 安装构建好的 App 并注册 Finder 扩展 |
 
 同名时会使用 `未命名 (2).md`、`未命名 (3).md` 等文件名。自定义命名支持中文和空格，去掉首尾空白，使用 Unicode NFC，并将扩展名转成小写。
 
-## Automator 快速操作
-
-如果也要保留「右键单个文件夹」的入口，可以重新生成 `.workflow`。生成脚本使用 Python 3.9 或更新版本，工作流程复用 `Sources/Shared/create-empty-file.pl`。
-
-```bash
-/bin/bash -c 'exec /usr/bin/python3 Scripts/build-quick-actions.py'
-/bin/bash Scripts/install-quick-actions.sh "$PWD/dist/mySuperRightMouse-快速操作"
-```
-
-若系统已有内容不同的同名快速操作，安装脚本会提示冲突。可以在 `~/Library/Services` 手动管理对应的 `.workflow` 文件。
-
 ## 版本管理
 
-交付目录已经初始化为本地 Git 仓库，包含一个可供继续开发的初始提交。源码 ZIP 是该提交的文件快照。本地仓库中的 `main` 分支和初始提交可直接作为后续版本的起点。
+交付目录已经初始化为本地 Git 仓库，可直接在 `main` 上继续开发。源码 ZIP 是仓库提交的文件快照。
