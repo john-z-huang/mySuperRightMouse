@@ -28,6 +28,10 @@
 
 测试右键菜单时，在 Finder 中打开一个普通、本机可写的文件夹。在 Xcode 中直接运行宿主应用时，若没有待处理的 Finder 请求，宿主会自行退出。
 
+## 打包和发布
+
+使用 `/bin/bash Scripts/package-release.sh v1.1` 可从 `v1.1` 标签重建安装包。脚本使用 Xcode 归档 App，并在输出 ZIP 前检查隐私、架构和签名。[发布流程](Documentation/发布流程.md)
+
 ## 源码位置
 
 | 路径 | 内容 |
@@ -38,6 +42,8 @@
 | `Sources/Shared/create-empty-file.pl` | 文件名校验、0 字节创建以及原子防覆盖 |
 | `Sources/Shared/Resources/` | 中英文应用名 |
 | `Scripts/install-app.sh` | 安装构建好的 App 并注册 Finder 扩展 |
+| `Scripts/package-release.sh` | 构建并校验发布用的 macOS 安装包 |
+| `Scripts/package-and-audit.py` | 打包 ZIP 并检查个人信息和敏感元数据 |
 
 同名时会使用 `未命名 (2).md`、`未命名 (3).md` 等文件名。自定义命名支持中文和空格，去掉首尾空白，使用 Unicode NFC，并将扩展名转成小写。
 
