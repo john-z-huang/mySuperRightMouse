@@ -62,7 +62,7 @@
 		D20000000000000000000014 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		D20000000000000000000015 /* FinderExtension.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = FinderExtension.xcconfig; sourceTree = "<group>"; };
 		D20000000000000000000016 /* package-release.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "package-release.sh"; sourceTree = "<group>"; };
-		D20000000000000000000017 /* package-and-audit.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "package-and-audit.py"; sourceTree = "<group>"; };
+		D20000000000000000000017 /* audit-dmg.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "audit-dmg.py"; sourceTree = "<group>"; };
 		D20000000000000000000018 /* 发布流程.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = "发布流程.md"; path = "Documentation/发布流程.md"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -134,7 +134,7 @@
 		};
 		D30000000000000000000008 /* Scripts */ = {
 			isa = PBXGroup;
-			children = (D20000000000000000000010 /* install-app.sh */, D20000000000000000000016 /* package-release.sh */, D20000000000000000000017 /* package-and-audit.py */, );
+			children = (D20000000000000000000010 /* install-app.sh */, D20000000000000000000016 /* package-release.sh */, D20000000000000000000017 /* audit-dmg.py */, );
 			path = Scripts;
 			sourceTree = "<group>";
 		};

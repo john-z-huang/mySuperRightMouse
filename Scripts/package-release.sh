@@ -20,7 +20,16 @@ fi
 /bin/mkdir -p "$output_dir"
 output_dir=$(cd -- "$output_dir" && pwd -P)
 staging=$(/usr/bin/mktemp -d "$output_dir/.package-release.XXXXXX")
-trap '/bin/rm -rf -- "$staging"' EXIT
+mount_point="$staging/mounted"
+mounted=0
+cleanup() {
+    if [[ $mounted == 1 ]] && ! /usr/bin/hdiutil detach "$mount_point" >/dev/null; then
+        printf '镜像仍在挂载，请推出后清理：%s\n' "$staging" >&2
+        return
+    fi
+    /bin/rm -rf -- "$staging"
+}
+trap cleanup EXIT
 
 /bin/mkdir "$staging/source"
 /usr/bin/git -C "$project_dir" archive "$commit" | /usr/bin/tar -x -C "$staging/source"
@@ -57,17 +66,25 @@ for bundle in "$app" "$extension"; do
     fi
 done
 
-name="mySuperRightMouse-v${version}-macOS.zip"
-set -- "$app" "$staging/source/Documentation/使用说明.md" "$staging/$name"
+name="mySuperRightMouse-v${version}-macOS.dmg"
+payload="$staging/payload"
+/bin/mkdir "$payload" "$mount_point"
+/usr/bin/ditto --norsrc --noextattr --noacl "$app" "$payload/mySuperRightMouse.app"
+/bin/ln -s /Applications "$payload/Applications"
+/usr/bin/hdiutil create -srcfolder "$payload" -fs HFS+ -volname mySuperRightMouse -format UDZO "$staging/$name"
+/usr/bin/hdiutil verify "$staging/$name"
+/usr/bin/hdiutil attach -readonly -nobrowse -mountpoint "$mount_point" "$staging/$name"
+mounted=1
+
+set -- "$staging/$name" "$mount_point"
 if [[ -n "$private_terms" ]]; then
     set -- "$@" --private-terms "$private_terms"
 fi
-/usr/bin/python3 "$project_dir/Scripts/package-and-audit.py" "$@"
-
-/bin/mkdir "$staging/verify"
-/usr/bin/ditto -x -k "$staging/$name" "$staging/verify"
-/usr/bin/diff -qr "$app" "$staging/verify/mySuperRightMouse.app"
-/usr/bin/codesign --verify --deep --strict "$staging/verify/mySuperRightMouse.app"
+/usr/bin/python3 "$project_dir/Scripts/audit-dmg.py" "$@"
+/usr/bin/diff -qr "$app" "$mount_point/mySuperRightMouse.app"
+/usr/bin/codesign --verify --deep --strict "$mount_point/mySuperRightMouse.app"
+/usr/bin/hdiutil detach "$mount_point"
+mounted=0
 /bin/mv -f "$staging/$name" "$output_dir/$name"
 
 cd -- "$output_dir"
