@@ -1,0 +1,285 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D10000000000000000000001 /* Host.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000001 /* Host.swift */; };
+		D10000000000000000000002 /* Request.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000002 /* Request.swift */; };
+		D10000000000000000000003 /* Request.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000002 /* Request.swift */; };
+		D10000000000000000000004 /* FinderMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000003 /* FinderMenu.swift */; };
+		D10000000000000000000005 /* create-from-finder.pl in Resources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000004 /* create-from-finder.pl */; };
+		D10000000000000000000006 /* create-empty-file.pl in Resources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000005 /* create-empty-file.pl */; };
+		D10000000000000000000007 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D31000000000000000000001 /* InfoPlist.strings */; };
+		D10000000000000000000008 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D31000000000000000000001 /* InfoPlist.strings */; };
+		D10000000000000000000009 /* FinderSync.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D20000000000000000000009 /* FinderSync.framework */; };
+		D1000000000000000000000A /* EmptyFileFinderMenu.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = D2000000000000000000000B /* EmptyFileFinderMenu.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D80000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D70000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D40000000000000000000002;
+			remoteInfo = EmptyFileFinderMenu;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D50000000000000000000004 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (D1000000000000000000000A /* EmptyFileFinderMenu.appex in Embed App Extensions */, );
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		D20000000000000000000001 /* Host.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Host.swift; sourceTree = "<group>"; };
+		D20000000000000000000002 /* Request.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Request.swift; sourceTree = "<group>"; };
+		D20000000000000000000003 /* FinderMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderMenu.swift; sourceTree = "<group>"; };
+		D20000000000000000000004 /* create-from-finder.pl */ = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = "create-from-finder.pl"; sourceTree = "<group>"; };
+		D20000000000000000000005 /* create-empty-file.pl */ = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = "create-empty-file.pl"; sourceTree = "<group>"; };
+		D20000000000000000000006 /* App Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D20000000000000000000007 /* Extension Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D20000000000000000000008 /* Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Extension.entitlements; sourceTree = "<group>"; };
+		D20000000000000000000009 /* FinderSync.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FinderSync.framework; path = System/Library/Frameworks/FinderSync.framework; sourceTree = SDKROOT; };
+		D2000000000000000000000A /* mySuperRightMouse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mySuperRightMouse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D2000000000000000000000B /* EmptyFileFinderMenu.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EmptyFileFinderMenu.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D2000000000000000000000C /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D2000000000000000000000D /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D2000000000000000000000E /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D2000000000000000000000F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		D20000000000000000000010 /* install-app.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "install-app.sh"; sourceTree = "<group>"; };
+		D20000000000000000000011 /* build-quick-actions.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "build-quick-actions.py"; sourceTree = "<group>"; };
+		D20000000000000000000012 /* install-quick-actions.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "install-quick-actions.sh"; sourceTree = "<group>"; };
+		D20000000000000000000013 /* macOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = macOS.xcconfig; sourceTree = "<group>"; };
+		D20000000000000000000014 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		D20000000000000000000015 /* FinderExtension.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = FinderExtension.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D50000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D50000000000000000000007 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (D10000000000000000000009 /* FinderSync.framework in Frameworks */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D30000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				D2000000000000000000000F /* README.md */,
+				D30000000000000000000005 /* Sources */,
+				D30000000000000000000009 /* BuildSettings */,
+				D30000000000000000000008 /* Scripts */,
+				D30000000000000000000007 /* Frameworks */,
+				D30000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D30000000000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (D20000000000000000000001 /* Host.swift */, D20000000000000000000004 /* create-from-finder.pl */, D20000000000000000000006 /* Info.plist */, );
+			path = App;
+			sourceTree = "<group>";
+		};
+		D30000000000000000000003 /* FinderExtension */ = {
+			isa = PBXGroup;
+			children = (D20000000000000000000003 /* FinderMenu.swift */, D20000000000000000000007 /* Info.plist */, D20000000000000000000008 /* Extension.entitlements */, );
+			path = FinderExtension;
+			sourceTree = "<group>";
+		};
+		D30000000000000000000004 /* Shared */ = {
+			isa = PBXGroup;
+			children = (D20000000000000000000002 /* Request.swift */, D20000000000000000000005 /* create-empty-file.pl */, D3000000000000000000000A /* Resources */, );
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D30000000000000000000005 /* Sources */ = {
+			isa = PBXGroup;
+			children = (D30000000000000000000002 /* App */, D30000000000000000000003 /* FinderExtension */, D30000000000000000000004 /* Shared */, );
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		D30000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (D2000000000000000000000A /* mySuperRightMouse.app */, D2000000000000000000000B /* EmptyFileFinderMenu.appex */, );
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D30000000000000000000007 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (D20000000000000000000009 /* FinderSync.framework */, );
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D30000000000000000000008 /* Scripts */ = {
+			isa = PBXGroup;
+			children = (D20000000000000000000010 /* install-app.sh */, D20000000000000000000011 /* build-quick-actions.py */, D20000000000000000000012 /* install-quick-actions.sh */, );
+			path = Scripts;
+			sourceTree = "<group>";
+		};
+		D30000000000000000000009 /* BuildSettings */ = {
+			isa = PBXGroup;
+			children = (D20000000000000000000013 /* macOS.xcconfig */, D20000000000000000000014 /* App.xcconfig */, D20000000000000000000015 /* FinderExtension.xcconfig */, );
+			path = BuildSettings;
+			sourceTree = "<group>";
+		};
+		D3000000000000000000000A /* Resources */ = {
+			isa = PBXGroup;
+			children = (D31000000000000000000001 /* InfoPlist.strings */, );
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D40000000000000000000001 /* mySuperRightMouse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D61000000000000000000002 /* Build configuration list for mySuperRightMouse */;
+			buildPhases = (
+				D50000000000000000000001 /* Sources */,
+				D50000000000000000000003 /* Frameworks */,
+				D50000000000000000000002 /* Resources */,
+				D50000000000000000000004 /* Embed App Extensions */,
+			);
+			buildRules = ();
+			dependencies = (D80000000000000000000002 /* EmptyFileFinderMenu */, );
+			name = mySuperRightMouse;
+			productName = mySuperRightMouse;
+			productReference = D2000000000000000000000A /* mySuperRightMouse.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D40000000000000000000002 /* EmptyFileFinderMenu */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D61000000000000000000003 /* Build configuration list for EmptyFileFinderMenu */;
+			buildPhases = (D50000000000000000000005 /* Sources */, D50000000000000000000007 /* Frameworks */, D50000000000000000000006 /* Resources */, );
+			buildRules = ();
+			dependencies = ();
+			name = EmptyFileFinderMenu;
+			productName = EmptyFileFinderMenu;
+			productReference = D2000000000000000000000B /* EmptyFileFinderMenu.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D70000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = D61000000000000000000001 /* Build configuration list for project */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, "zh-Hans", "zh-Hant", );
+			mainGroup = D30000000000000000000001;
+			productRefGroup = D30000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (D40000000000000000000001 /* mySuperRightMouse */, D40000000000000000000002 /* EmptyFileFinderMenu */, );
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D50000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (D10000000000000000000005 /* create-from-finder.pl in Resources */, D10000000000000000000006 /* create-empty-file.pl in Resources */, D10000000000000000000007 /* InfoPlist.strings in Resources */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D50000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (D10000000000000000000008 /* InfoPlist.strings in Resources */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D50000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (D10000000000000000000001 /* Host.swift in Sources */, D10000000000000000000002 /* Request.swift in Sources */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D50000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (D10000000000000000000004 /* FinderMenu.swift in Sources */, D10000000000000000000003 /* Request.swift in Sources */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D80000000000000000000002 /* EmptyFileFinderMenu */ = {
+			isa = PBXTargetDependency;
+			target = D40000000000000000000002 /* EmptyFileFinderMenu */;
+			targetProxy = D80000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		D31000000000000000000001 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (D2000000000000000000000C /* en */, D2000000000000000000000D /* zh-Hans */, D2000000000000000000000E /* zh-Hant */, );
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		D60000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D20000000000000000000013 /* macOS.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D60000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D20000000000000000000013 /* macOS.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		D60000000000000000000003 /* Debug */ = {isa = XCBuildConfiguration; baseConfigurationReference = D20000000000000000000014 /* App.xcconfig */; buildSettings = {}; name = Debug; };
+		D60000000000000000000004 /* Release */ = {isa = XCBuildConfiguration; baseConfigurationReference = D20000000000000000000014 /* App.xcconfig */; buildSettings = {}; name = Release; };
+		D60000000000000000000005 /* Debug */ = {isa = XCBuildConfiguration; baseConfigurationReference = D20000000000000000000015 /* FinderExtension.xcconfig */; buildSettings = {}; name = Debug; };
+		D60000000000000000000006 /* Release */ = {isa = XCBuildConfiguration; baseConfigurationReference = D20000000000000000000015 /* FinderExtension.xcconfig */; buildSettings = {}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D61000000000000000000001 /* Build configuration list for project */ = {isa = XCConfigurationList; buildConfigurations = (D60000000000000000000001 /* Debug */, D60000000000000000000002 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D61000000000000000000002 /* Build configuration list for mySuperRightMouse */ = {isa = XCConfigurationList; buildConfigurations = (D60000000000000000000003 /* Debug */, D60000000000000000000004 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D61000000000000000000003 /* Build configuration list for EmptyFileFinderMenu */ = {isa = XCConfigurationList; buildConfigurations = (D60000000000000000000005 /* Debug */, D60000000000000000000006 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = D70000000000000000000001 /* Project object */;
+}

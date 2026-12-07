@@ -1,0 +1,8 @@
+PRODUCT_NAME = EmptyFileFinderMenu
+PRODUCT_BUNDLE_IDENTIFIER = local.finder-empty-file.menu.extension
+INFOPLIST_FILE = Sources/FinderExtension/Info.plist
+GENERATE_INFOPLIST_FILE = NO
+CODE_SIGN_ENTITLEMENTS = Sources/FinderExtension/Extension.entitlements
+APPLICATION_EXTENSION_API_ONLY = YES
+LD_ENTRY_POINT = _NSExtensionMain
+SKIP_INSTALL = YES

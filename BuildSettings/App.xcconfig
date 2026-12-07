@@ -1,0 +1,5 @@
+PRODUCT_NAME = mySuperRightMouse
+PRODUCT_BUNDLE_IDENTIFIER = local.finder-empty-file.menu
+INFOPLIST_FILE = Sources/App/Info.plist
+GENERATE_INFOPLIST_FILE = NO
+SKIP_INSTALL = NO
