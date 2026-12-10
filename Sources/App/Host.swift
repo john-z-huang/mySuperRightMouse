@@ -16,12 +16,53 @@ final class EmptyFileApp: NSObject, NSApplicationDelegate {
         do {
             try RequestDirectory.prepare()
             for request in try RequestDirectory.drain() {
-                createFile(for: request)
+                switch request {
+                case .file(let file): createFile(for: file)
+                case .terminal(let terminal): openTerminal(for: terminal)
+                }
             }
         } catch {
-            showError("无法读取 Finder 的新建文件请求。")
+            showError("无法读取 Finder 请求。", title: "无法完成右键操作")
         }
         NSApp.terminate(nil)
+    }
+
+    private func openTerminal(for request: TerminalRequest) {
+        guard request.folder.isFileURL else { return }
+        var isDirectory = ObjCBool(false)
+        guard FileManager.default.fileExists(atPath: request.folder.path, isDirectory: &isDirectory),
+              isDirectory.boolValue else {
+            showError("当前文件夹已移动、不可访问或已被移除。", title: "无法在终端中进入目录")
+            return
+        }
+
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        process.arguments = [
+            "-e", "on run argv",
+            "-e", "tell application \"Terminal\"",
+            "-e", "activate",
+            "-e", "«event coredosc» (\"cd \" & item 1 of argv)",
+            "-e", "end tell",
+            "-e", "end run",
+            ShellPath.argument(for: request.folder),
+        ]
+        let errorPipe = Pipe()
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = errorPipe
+        do {
+            try process.run()
+            let data = errorPipe.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
+            if process.terminationStatus != 0 {
+                let detail = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+                log.error("Unable to open Terminal: \(detail, privacy: .public)")
+                showError("无法控制“终端”。请在系统设置的“隐私与安全性 → 自动化”中允许本应用控制“终端”。", title: "无法在终端中进入目录")
+            }
+        } catch {
+            log.error("Unable to launch osascript: \(error.localizedDescription, privacy: .public)")
+            showError("无法启动“终端”命令。", title: "无法在终端中进入目录")
+        }
     }
 
     private func createFile(for request: FileRequest) {
@@ -91,10 +132,10 @@ final class EmptyFileApp: NSObject, NSApplicationDelegate {
         return alert.runModal() == .alertFirstButtonReturn ? input.stringValue : nil
     }
 
-    private func showError(_ message: String) {
+    private func showError(_ message: String, title: String = "无法新建空白文件") {
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "无法新建空白文件"
+        alert.messageText = title
         alert.informativeText = message
         alert.addButton(withTitle: "好")
         NSApp.activate()
